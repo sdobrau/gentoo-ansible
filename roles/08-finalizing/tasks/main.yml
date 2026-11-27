@@ -7,6 +7,9 @@
 - name: setup user  # OK
   ansible.builtin.command: chroot /mnt/gentoo bash -c 'source /etc/profile; usermod -a -G users,docker,wheel,libvirt,audio,plugdev,kvm -s /bin/bash sdobrau'
 
+- name: add sdobrau to nordvpn group
+  ansible.builtin.command: chroot /mnt/gentoo bash -c 'source /etc/profile; usermod -a -G nordvpn sdobrau'
+
 - name: remove stage3 files  # OK
   ansible.builtin.file:
     path: /mnt/gentoo/stage3*
@@ -63,12 +66,24 @@
 - name: ensure jsfmt
   ansible.builtin.command: chroot /mnt/gentoo bash -c 'source /etc/profile; npm install -g jsfmt'
 
+- name: ensure claude-agent-acp
+  ansible.builtin.command: chroot /mnt/gentoo bash -c 'source /etc/profile; npm install -g @agentclientprotocol/claude-agent-acp@preview'
+
+- name: ensure deepseek
+  ansible.builtin.command: chroot /mnt/gentoo bash -c 'source /etc/profile; npm install -g @deepseek-ai/dsh'
+
 # * standalone packages
 - name: ensure tflint
   ansible.builtin.command: chroot /mnt/gentoo bash -c 'source /etc/profile; su - sdobrau; curl -s https://raw.githubusercontent.com/terraform-linters/tflint/master/install_linux.sh | bash'
 
 - name: ensure opa
   ansible.builtin.command: chroot /mnt/gentoo bash -c 'source /etc/profile; su - sdobrau; wget https://github.com/open-policy-agent/opa/releases/download/v1.15.2/opa_linux_amd64 -O ~/bin/opa'
+
+- name: ensure acp-mobile 
+  ansible.builtin.command: chroot /mnt/gentoo bash -c 'source /etc/profile; su - sdobrau; cd ~/tmp; git clone https://github.com/ElleNajt/acp-mobile; cd acp-mobile; go build -o acp-mobile .; mv acp-mobile ~/bin/acp-mobile; rm -rf /tmp/acp-multiplex'
+
+- name: ensure acp-multiplex 
+  ansible.builtin.command: chroot /mnt/gentoo bash -c 'source /etc/profile; su - sdobrau; cd ~/tmp; git clone https://github.com/ElleNajt/acp-multiplex; cd acp-multiplex; go build -o acp-multiplex .; mv acp-multiplex ~/bin/acp-multiplex; rm -rf /tmp/acp-multiplex'
 
 - name: ensure parallel
   ansible.builtin.command: chroot /mnt/gentoo bash -c 'source /etc/profile; su - sdobrau; cd /tmp; wget https://ftpmirror.gnu.org/parallel/parallel-20260322.tar.bz2 && wget https://ftpmirror.gnu.org/parallel/parallel-20260322.tar.bz2.sig && gpg parallel-20260322.tar.bz2.sig && bzip2 -dc parallel-20260322.tar.bz2 | tar xvf - && cd parallel-20260322 && ./configure && make && sudo make install && cd ../ && rm -rf parallel*'
@@ -177,3 +192,28 @@
 
 - name: fetch and install tagaini jisho
   ansible.builtin.command: chroot /mnt/gentoo bash -c 'source /etc/profile; cd /tmp; git clone https://github.com/Gnurou/tagainijisho; cd tagainijisho; cmake -B build -GNinja; ninja -C build; ninja -C build install; cd /tmp; rm -rf /tmp/tagainijisho'
+
+# * enabled and started services
+
+- name: enable and start waydroid-container service
+  ansible.builtin.command: chroot /mnt/gentoo bash -c 'source /etc/profile; systemctl enable --now waydroid-container'
+
+- name: enable and start nordvpnd service
+  ansible.builtin.command: chroot /mnt/gentoo bash -c 'source /etc/profile; systemctl enable --now nordvpnd'
+
+- name: enable and start iwd daemon
+  ansible.builtin.command: chroot /mnt/gentoo bash -c 'source /etc/profile; systemctl enable --now iwd'
+
+- name: enable and start tailscaled service
+  ansible.builtin.command: chroot /mnt/gentoo bash -c 'source /etc/profile; systemctl enable --now tailscaled'
+
+# * disabled services
+
+- name: disable and stop systemd-networkd service
+  ansible.builtin.command: chroot /mnt/gentoo bash -c 'source /etc/profile; systemctl disable --now systemd-networkd'
+
+- name: disable and stop systemd-resolved service
+  ansible.builtin.command: chroot /mnt/gentoo bash -c 'source /etc/profile; systemctl disable --now systemd-resolved'
+
+- name: disable and stop wpa_supplicant service
+  ansible.builtin.command: chroot /mnt/gentoo bash -c 'source /etc/profile; systemctl disable --now wpa_supplicant'
