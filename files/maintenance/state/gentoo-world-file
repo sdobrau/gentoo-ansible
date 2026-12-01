@@ -20,7 +20,6 @@ app-emulation/qemu
 app-emulation/virt-manager
 app-i18n/fcitx5
 app-i18n/mozc
-app-i18n/tagainijisho
 app-misc/anki
 app-misc/brightnessctl
 app-misc/cliphist
@@ -82,7 +81,6 @@ media-sound/mpd
 media-sound/ncmpcpp
 media-sound/pavucontrol
 media-sound/pulseaudio-daemon
-media-sound/strawberry
 media-video/ffmpeg
 media-video/mpv
 net-im/discordo
