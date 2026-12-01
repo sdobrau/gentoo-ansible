@@ -10,6 +10,8 @@ app-accessibilty/whisper-cpp
 app-admin/ansible-lint
 app-admin/pass
 app-containers/syft
+app-containers/podman
+app-containers/podman-compose
 app-crypt/seahorse
 app-dicts/aspell-en
 app-dicts/mecab-ipadic
