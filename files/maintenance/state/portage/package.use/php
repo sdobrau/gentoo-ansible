@@ -1,1 +1,1 @@
-dev-lang/php gd bcmath session sockets xml xmlwriter xmlreader mysql jpeg png sysvipc truetype postgres mysqli
+dev-lang/php bcmath fpm gd jpeg mysql mysqli png postgres session sockets sysvipc truetype xml xmlreader xmlwriter
