@@ -56,12 +56,12 @@ dev-util/typescript-language-server
 dev-util/yaml-language-server
 dev-util/yamllint
 dev-vcs/git-absorb
+gui-apps/azote
 gui-apps/foot
 gui-apps/grim
 gui-apps/mako
 gui-apps/rofi-wayland
 gui-apps/slurp
-gui-apps/swaybg
 gui-apps/swayidle
 gui-apps/swaylock
 gui-apps/uwsm
