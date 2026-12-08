@@ -61,6 +61,7 @@ gui-apps/grim
 gui-apps/mako
 gui-apps/rofi-wayland
 gui-apps/slurp
+gui-apps/swaybg
 gui-apps/swayidle
 gui-apps/swaylock
 gui-apps/uwsm
